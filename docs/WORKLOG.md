@@ -652,3 +652,11 @@ For AI agents there is a compact one-line version: [AI_LOG.md](AI_LOG.md).
 - **Where:** `README.md` (written by Safak's session, P5 area).
 - **Checks:** routes compared with the routers, settings with `backend/.env.example`, figures with the AI_LOG measurements, all local links resolve. Corrected while checking: there is no ingest button in the UI (ingest via `POST /api/ingest` or `scripts/ingest.py`), no Ollama provider is implemented.
 
+## 2026-12-04
+
+### Local setup and first start
+- **What:** Installed `uv`, the backend and frontend packages, created `backend/.env` from the example with `API_RELOAD=false`, started backend (:8000) and frontend (:5173) and ran the first full ingest.
+- **Why:** start the program on a machine where it had not been set up yet.
+- **Where:** local environment only (`backend/.env`, `data/` are git-ignored); only these two logs changed.
+- **Checks:** `/api/health` ok; 14 servers, 13,643 sources, 1,673,792 events, 3,345 ERRORs; analysis re-run without error (39 incidents, 52,226 jobs); process monitor loads in the browser with "Backend online". Before the commit: `pytest` 195 passed, `ruff check` clean.
+- **Open:** LLM API keys are empty, so the assistant was not tested. With `API_RELOAD=true` (default of `.env.example`) the backend started via `.claude/launch.json` reloaded repeatedly on changes in `backend/.venv`.
